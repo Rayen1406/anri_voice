@@ -11,6 +11,7 @@ import { LoadingSpinner } from "@/components/LoadingSpinner";
 const Home = lazy(() => import("@/pages/Home"));
 const FeedbackPage = lazy(() => import("@/pages/Feedback"));
 const Gallery = lazy(() => import("@/pages/Gallery"));
+const Terms = lazy(() => import("@/pages/Terms"));
 const ThankYou = lazy(() => import("@/pages/ThankYou"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const AdminLogin = lazy(() => import("@/pages/admin/Login"));
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
       { path: "/", element: <Page><Home /></Page> },
       { path: "/feedback", element: <Page><FeedbackPage /></Page> },
       { path: "/gallery", element: <Page><Gallery /></Page> },
+      { path: "/terms", element: <Page><Terms /></Page> },
       { path: "/thank-you", element: <Page><ThankYou /></Page> },
     ],
   },

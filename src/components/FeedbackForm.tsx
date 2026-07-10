@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { Trans, useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
 import { Send, ThumbsDown, ThumbsUp } from "lucide-react";
 import { toast } from "sonner";
@@ -58,6 +59,7 @@ export function FeedbackForm({ onSuccess }: { onSuccess: () => void }) {
       message: "",
       nickname: "",
       confirmRespectful: false,
+      acceptTerms: false,
     },
     mode: "onTouched",
   });
@@ -235,6 +237,40 @@ export function FeedbackForm({ onSuccess }: { onSuccess: () => void }) {
           )}
         />
         <FieldError message={errors.confirmRespectful?.message} />
+      </div>
+
+      <div className="space-y-2">
+        <Controller
+          control={control}
+          name="acceptTerms"
+          render={({ field }) => (
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border bg-muted/30 p-4">
+              <Checkbox
+                checked={field.value}
+                onCheckedChange={(v) => field.onChange(v === true)}
+                aria-invalid={Boolean(errors.acceptTerms)}
+                className="mt-0.5"
+              />
+              <span className="text-sm text-muted-foreground">
+                <Trans
+                  i18nKey="feedback.terms"
+                  components={{
+                    a: (
+                      <Link
+                        to="/terms"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-medium text-primary underline underline-offset-2"
+                        onClick={(e) => e.stopPropagation()}
+                      />
+                    ),
+                  }}
+                />
+              </span>
+            </label>
+          )}
+        />
+        <FieldError message={errors.acceptTerms?.message} />
       </div>
 
       <Button

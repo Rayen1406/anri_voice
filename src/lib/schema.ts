@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { TFunction } from "i18next";
 import { CATEGORIES } from "@/types/feedback";
 import { MESSAGE_MAX, MESSAGE_MIN, NICKNAME_MAX } from "@/utils/constants";
+import { containsProfanity } from "@/utils/profanity";
 
 /**
  * Build the feedback validation schema with translated messages.
@@ -21,7 +22,10 @@ export function makeFeedbackSchema(t: TFunction) {
       .string()
       .trim()
       .min(MESSAGE_MIN, t("feedback.validation.messageMin", { min: MESSAGE_MIN }))
-      .max(MESSAGE_MAX, t("feedback.validation.messageMax", { max: MESSAGE_MAX })),
+      .max(MESSAGE_MAX, t("feedback.validation.messageMax", { max: MESSAGE_MAX }))
+      .refine((v) => !containsProfanity(v), {
+        message: t("feedback.validation.profanity"),
+      }),
     recommend: z.boolean({
       required_error: t("feedback.validation.recommend"),
     }),
@@ -29,10 +33,16 @@ export function makeFeedbackSchema(t: TFunction) {
       .string()
       .trim()
       .max(NICKNAME_MAX, t("feedback.validation.nicknameMax", { max: NICKNAME_MAX }))
+      .refine((v) => !v || !containsProfanity(v), {
+        message: t("feedback.validation.profanity"),
+      })
       .optional(),
     confirmRespectful: z
       .boolean()
       .refine((v) => v, { message: t("feedback.validation.confirm") }),
+    acceptTerms: z
+      .boolean()
+      .refine((v) => v, { message: t("feedback.validation.terms") }),
   });
 }
 

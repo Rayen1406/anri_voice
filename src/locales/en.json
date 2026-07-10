@@ -4,7 +4,8 @@
     "feedback": "Give feedback",
     "gallery": "Sessions gallery",
     "admin": "Admin",
-    "cta": "Give feedback"
+    "cta": "Give feedback",
+    "terms": "Terms"
   },
   "language": {
     "label": "Language"
@@ -128,8 +129,11 @@
       "messageMax": "Please keep it under {{max}} characters",
       "recommend": "Please choose an option",
       "nicknameMax": "Max {{max}} characters",
-      "confirm": "Please confirm your feedback is respectful"
-    }
+      "confirm": "Please confirm your feedback is respectful",
+      "profanity": "Please remove offensive language.",
+      "terms": "Please accept the terms to continue."
+    },
+    "terms": "I agree to the <a>Terms & Conditions</a>."
   },
   "categories": {
     "Training": "Training",
@@ -180,7 +184,8 @@
     "close": "Close",
     "previous": "Previous",
     "next": "Next",
-    "like": "Like"
+    "like": "Like",
+    "unlocksOn": "Unlocks {{date}}"
   },
   "sessions": {
     "label": "Session {{number}}"
@@ -256,5 +261,36 @@
   "footer": {
     "tagline": "Your anonymous feedback helps us improve.",
     "rights": "© {{year}} ANRI Voice · Built for the ANRI community · 100% anonymous"
+  },
+  "terms": {
+    "title": "Terms & Conditions",
+    "updated": "Last updated: {{date}}",
+    "intro": "Please read these terms before sharing feedback or media on ANRI Voice. By using the platform, you agree to them.",
+    "sections": [
+      {
+        "heading": "Anonymous & private",
+        "body": "ANRI Voice collects no name, email, IP address or other identifying data from people who submit feedback. An optional nickname is the only field you control, and it is entirely voluntary."
+      },
+      {
+        "heading": "Respectful, lawful use",
+        "body": "By submitting feedback or uploading media you agree to share only content that is respectful, truthful and lawful, and that you have the right to share."
+      },
+      {
+        "heading": "Prohibited content",
+        "body": "You must not submit hateful, harassing, defamatory, sexually explicit or profane content, or anything that violates the rights or privacy of others. An automatic filter blocks common offensive language in Arabic, French, English and Tunisian derja."
+      },
+      {
+        "heading": "Photos & videos",
+        "body": "Only upload photos or videos from ANRI sessions that you captured or are authorised to share, and for which everyone clearly identifiable has consented. Uploaded media is public and visible to anyone using the gallery."
+      },
+      {
+        "heading": "Moderation & removal",
+        "body": "Administrators may review, hide or permanently remove any submission or media that breaches these terms, without notice."
+      },
+      {
+        "heading": "Changes & liability",
+        "body": "ANRI provides this platform as-is to help improve its programmes, and may update these terms at any time. Continued use means you accept the current version."
+      }
+    ]
   }
 }

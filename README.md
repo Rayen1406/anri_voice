@@ -27,7 +27,12 @@ videos from ANRI sessions.
 - **Trilingual (EN / FR / AR)** — browser-detected language, remembered per user,
   with full RTL layout for Arabic and an in-app language switcher.
 - **Session gallery** — pick a session and drag-and-drop photos/videos into a
-  public Supabase Storage bucket; everyone can browse them in a responsive grid.
+  public Supabase Storage bucket; browse in a grid, open a full-screen lightbox,
+  download files, and like media Instagram-style. Sessions stay **locked until
+  their start date**.
+- **Content safety** — a multilingual profanity filter (EN / FR / AR / Tunisian
+  derja, incl. Arabizi) blocks offensive feedback, plus a Terms & Conditions page
+  users must accept before submitting.
 - **Secure** — Supabase Row Level Security lets anyone insert but only
   authenticated admins read.
 - **Polished** — light/dark mode, glassmorphism, gradients, fully responsive.

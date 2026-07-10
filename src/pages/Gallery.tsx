@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { Images, Play } from "lucide-react";
+import { Images, Lock, Play } from "lucide-react";
 import { MediaUploader } from "@/components/MediaUploader";
 import { MediaLightbox } from "@/components/MediaLightbox";
 import { LikeButton } from "@/components/LikeButton";
@@ -11,13 +11,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useSessionMedia } from "@/hooks/useSessionMedia";
 import { useLikes } from "@/hooks/useLikes";
 import { isSupabaseConfigured } from "@/lib/env";
-import { SESSIONS, type Session, type SessionId } from "@/utils/constants";
+import {
+  SESSIONS,
+  isSessionUnlocked,
+  type SessionId,
+} from "@/utils/constants";
 import { cn } from "@/lib/utils";
 
-/** Locale-aware "6 Jul – 11 Jul" style range. */
-function useDateRange() {
+/** Locale-aware "6 Jul" formatter. */
+function useDateFmt() {
   const { i18n } = useTranslation();
-  const fmt = useMemo(
+  return useMemo(
     () =>
       new Intl.DateTimeFormat(i18n.resolvedLanguage ?? i18n.language, {
         day: "numeric",
@@ -25,8 +29,6 @@ function useDateRange() {
       }),
     [i18n.resolvedLanguage, i18n.language],
   );
-  return (session: Session) =>
-    `${fmt.format(new Date(session.start))} – ${fmt.format(new Date(session.end))}`;
 }
 
 function SessionGrid({
@@ -37,38 +39,60 @@ function SessionGrid({
   onSelect: (id: SessionId) => void;
 }) {
   const { t } = useTranslation();
-  const range = useDateRange();
+  const fmt = useDateFmt();
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {SESSIONS.map((session) => {
         const selected = active === session.id;
+        const unlocked = isSessionUnlocked(session);
+        const range = `${fmt.format(new Date(session.start))} – ${fmt.format(
+          new Date(session.end),
+        )}`;
         return (
           <button
             key={session.id}
             type="button"
+            disabled={!unlocked}
             onClick={() => onSelect(session.id)}
             aria-pressed={selected}
+            title={
+              unlocked
+                ? undefined
+                : t("gallery.unlocksOn", { date: fmt.format(new Date(session.start)) })
+            }
             className={cn(
-              "flex flex-col items-center gap-2 rounded-xl border-2 p-4 text-center transition-all",
-              selected
-                ? "border-primary bg-primary/5 shadow-sm"
-                : "border-input hover:border-primary/40 hover:bg-accent",
+              "relative flex flex-col items-center gap-2 rounded-xl border-2 p-4 text-center transition-all",
+              !unlocked
+                ? "cursor-not-allowed border-dashed border-input opacity-60"
+                : selected
+                  ? "border-primary bg-primary/5 shadow-sm"
+                  : "border-input hover:border-primary/40 hover:bg-accent",
             )}
           >
             <span
               className={cn(
                 "flex h-10 w-10 items-center justify-center rounded-xl text-base font-bold",
-                selected
-                  ? "bg-gradient-to-br from-indigo-500 to-purple-500 text-white"
-                  : "bg-primary/10 text-primary",
+                !unlocked
+                  ? "bg-muted text-muted-foreground"
+                  : selected
+                    ? "bg-gradient-to-br from-indigo-500 to-purple-500 text-white"
+                    : "bg-primary/10 text-primary",
               )}
             >
-              {session.number}
+              {unlocked ? session.number : <Lock className="h-4 w-4" />}
             </span>
             <span className="text-sm font-medium leading-tight">
               {t("sessions.label", { number: session.number })}
             </span>
-            <span className="text-xs text-muted-foreground">{range(session)}</span>
+            {unlocked ? (
+              <span className="text-xs text-muted-foreground">{range}</span>
+            ) : (
+              <span className="text-xs text-muted-foreground">
+                {t("gallery.unlocksOn", {
+                  date: fmt.format(new Date(session.start)),
+                })}
+              </span>
+            )}
           </button>
         );
       })}

@@ -22,6 +22,9 @@ export function Footer() {
           <Link to="/gallery" className="transition-colors hover:text-foreground">
             {t("nav.gallery")}
           </Link>
+          <Link to="/terms" className="transition-colors hover:text-foreground">
+            {t("nav.terms")}
+          </Link>
           <Link to="/admin" className="transition-colors hover:text-foreground">
             {t("nav.admin")}
           </Link>

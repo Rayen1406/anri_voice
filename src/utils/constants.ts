@@ -49,3 +49,13 @@ export const SESSIONS = [
 
 export type SessionId = (typeof SESSIONS)[number]["id"];
 export type Session = (typeof SESSIONS)[number];
+
+/** A session unlocks at 00:00 on its start date. Locked sessions can't be
+ *  opened or uploaded to until then. */
+export function isSessionUnlocked(
+  session: Pick<Session, "start">,
+  now: Date = new Date(),
+): boolean {
+  const start = new Date(`${session.start}T00:00:00`);
+  return now.getTime() >= start.getTime();
+}

@@ -4,7 +4,8 @@
     "feedback": "Donner un avis",
     "gallery": "Galerie des sessions",
     "admin": "Admin",
-    "cta": "Donner un avis"
+    "cta": "Donner un avis",
+    "terms": "Conditions"
   },
   "language": {
     "label": "Langue"
@@ -128,8 +129,11 @@
       "messageMax": "Veuillez rester sous {{max}} caractères",
       "recommend": "Veuillez choisir une option",
       "nicknameMax": "{{max}} caractères maximum",
-      "confirm": "Veuillez confirmer que votre avis est respectueux"
-    }
+      "confirm": "Veuillez confirmer que votre avis est respectueux",
+      "profanity": "Veuillez retirer le langage offensant.",
+      "terms": "Veuillez accepter les conditions pour continuer."
+    },
+    "terms": "J'accepte les <a>conditions générales</a>."
   },
   "categories": {
     "Training": "Formation",
@@ -180,7 +184,8 @@
     "close": "Fermer",
     "previous": "Précédent",
     "next": "Suivant",
-    "like": "J'aime"
+    "like": "J'aime",
+    "unlocksOn": "Débloqué le {{date}}"
   },
   "sessions": {
     "label": "Session {{number}}"
@@ -256,5 +261,36 @@
   "footer": {
     "tagline": "Votre avis anonyme nous aide à nous améliorer.",
     "rights": "© {{year}} ANRI Voice · Conçu pour la communauté ANRI · 100 % anonyme"
+  },
+  "terms": {
+    "title": "Conditions générales",
+    "updated": "Dernière mise à jour : {{date}}",
+    "intro": "Veuillez lire ces conditions avant de partager un avis ou des médias sur ANRI Voice. En utilisant la plateforme, vous les acceptez.",
+    "sections": [
+      {
+        "heading": "Anonyme et confidentiel",
+        "body": "ANRI Voice ne collecte aucun nom, e-mail, adresse IP ni autre donnée identifiante auprès des personnes qui envoient un avis. Le pseudo facultatif est le seul champ que vous contrôlez, et il est entièrement volontaire."
+      },
+      {
+        "heading": "Utilisation respectueuse et légale",
+        "body": "En envoyant un avis ou en téléchargeant des médias, vous acceptez de ne partager qu'un contenu respectueux, véridique et légal, que vous avez le droit de partager."
+      },
+      {
+        "heading": "Contenu interdit",
+        "body": "Vous ne devez pas soumettre de contenu haineux, harcelant, diffamatoire, sexuellement explicite ou grossier, ni rien qui porte atteinte aux droits ou à la vie privée d'autrui. Un filtre automatique bloque les insultes courantes en arabe, français, anglais et derja tunisien."
+      },
+      {
+        "heading": "Photos et vidéos",
+        "body": "Ne téléchargez que des photos ou vidéos des sessions ANRI que vous avez prises ou que vous êtes autorisé à partager, et pour lesquelles toute personne clairement identifiable a donné son consentement. Les médias téléchargés sont publics et visibles par quiconque utilise la galerie."
+      },
+      {
+        "heading": "Modération et suppression",
+        "body": "Les administrateurs peuvent examiner, masquer ou supprimer définitivement toute soumission ou média enfreignant ces conditions, sans préavis."
+      },
+      {
+        "heading": "Modifications et responsabilité",
+        "body": "ANRI fournit cette plateforme en l'état pour améliorer ses programmes et peut modifier ces conditions à tout moment. Continuer à l'utiliser signifie que vous acceptez la version en vigueur."
+      }
+    ]
   }
 }
