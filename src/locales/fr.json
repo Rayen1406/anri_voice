@@ -292,5 +292,17 @@
         "body": "ANRI fournit cette plateforme en l'état pour améliorer ses programmes et peut modifier ces conditions à tout moment. Continuer à l'utiliser signifie que vous acceptez la version en vigueur."
       }
     ]
+  },
+  "errors": {
+    "title": "Une erreur est survenue",
+    "generic": "Une erreur est survenue. Veuillez réessayer.",
+    "network": "Problème de réseau. Vérifiez votre connexion et réessayez.",
+    "notConfigured": "Le service n'est pas encore configuré. Ajoutez vos identifiants Supabase pour continuer.",
+    "setupMissing": "La base de données n'est pas encore configurée. Exécutez les migrations dans Supabase.",
+    "storageMissing": "Le stockage des médias n'est pas configuré. Créez le bucket session-media.",
+    "permission": "Vous n'avez pas la permission de faire cela.",
+    "invalidCredentials": "E-mail ou mot de passe incorrect.",
+    "tooLarge": "Ce fichier est trop volumineux. Choisissez-en un plus petit.",
+    "rateLimited": "Trop de tentatives. Veuillez patienter un instant et réessayer."
   }
 }

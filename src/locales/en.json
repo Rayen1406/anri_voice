@@ -292,5 +292,17 @@
         "body": "ANRI provides this platform as-is to help improve its programmes, and may update these terms at any time. Continued use means you accept the current version."
       }
     ]
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "generic": "Something went wrong. Please try again.",
+    "network": "Network problem. Check your connection and try again.",
+    "notConfigured": "The service isn't configured yet. Add your Supabase credentials to continue.",
+    "setupMissing": "The database isn't set up yet. Please run the setup migrations in Supabase.",
+    "storageMissing": "Media storage isn't set up yet. Please create the session-media bucket.",
+    "permission": "You don't have permission to do that.",
+    "invalidCredentials": "Incorrect email or password.",
+    "tooLarge": "That file is too large. Please choose a smaller one.",
+    "rateLimited": "Too many attempts. Please wait a moment and try again."
   }
 }

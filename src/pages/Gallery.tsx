@@ -10,6 +10,7 @@ import { LoadingSpinner } from "@/components/LoadingSpinner";
 import { Card, CardContent } from "@/components/ui/card";
 import { useSessionMedia } from "@/hooks/useSessionMedia";
 import { useLikes } from "@/hooks/useLikes";
+import { getErrorMessage } from "@/lib/errors";
 import { isSupabaseConfigured } from "@/lib/env";
 import {
   SESSIONS,
@@ -123,7 +124,7 @@ function MediaGrid({ sessionId }: { sessionId: SessionId }) {
         {loading ? (
           <LoadingSpinner label={t("gallery.loading")} className="mx-auto my-10" />
         ) : error ? (
-          <EmptyState title={error} />
+          <EmptyState title={t("errors.title")} description={getErrorMessage(error, t)} />
         ) : items.length === 0 ? (
           <EmptyState
             icon={Images}

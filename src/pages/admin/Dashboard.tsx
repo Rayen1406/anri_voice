@@ -47,6 +47,7 @@ import {
 } from "@/components/ui/select";
 import { useFeedback } from "@/hooks/useFeedback";
 import { useTheme } from "@/hooks/useTheme";
+import { getErrorMessage } from "@/lib/errors";
 import { downloadCsv } from "@/utils/csv";
 import type { Category, RatingFilter, RecommendFilter } from "@/types/feedback";
 
@@ -98,7 +99,7 @@ export default function AdminDashboard() {
         <EmptyState
           icon={X}
           title={t("admin.dashboard.loadError")}
-          description={error}
+          description={getErrorMessage(error, t)}
           action={
             <Button onClick={() => reload()} variant="outline">
               {t("common.tryAgain")}

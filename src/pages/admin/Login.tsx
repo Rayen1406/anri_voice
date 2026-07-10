@@ -17,6 +17,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
+import { getErrorMessage } from "@/lib/errors";
 import { makeLoginSchema, type LoginFormValues } from "@/lib/schema";
 
 export default function AdminLogin() {
@@ -47,7 +48,7 @@ export default function AdminLogin() {
       await signIn(values.email, values.password);
       navigate(from, { replace: true });
     } catch (err) {
-      setError(err instanceof Error ? err.message : t("admin.login.failed"));
+      setError(getErrorMessage(err, t));
       setSubmitting(false);
     }
   };

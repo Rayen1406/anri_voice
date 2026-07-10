@@ -17,7 +17,7 @@ const EMPTY_FILTERS: FeedbackFilters = {
 export function useFeedback() {
   const [data, setData] = useState<Feedback[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<unknown>(null);
   const [filters, setFilters] = useState<FeedbackFilters>(EMPTY_FILTERS);
 
   const load = useCallback(async () => {
@@ -26,7 +26,7 @@ export function useFeedback() {
     try {
       setData(await fetchAllFeedback());
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load feedback");
+      setError(err);
     } finally {
       setLoading(false);
     }

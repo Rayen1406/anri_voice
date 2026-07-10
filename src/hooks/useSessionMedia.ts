@@ -7,7 +7,7 @@ import type { MediaItem, SessionId } from "@/types/media";
 export function useSessionMedia(sessionId: SessionId | null) {
   const [items, setItems] = useState<MediaItem[]>([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<unknown>(null);
 
   const load = useCallback(async () => {
     if (!sessionId || !isSupabaseConfigured) {
@@ -19,7 +19,7 @@ export function useSessionMedia(sessionId: SessionId | null) {
     try {
       setItems(await listMedia(sessionId));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load media");
+      setError(err);
     } finally {
       setLoading(false);
     }

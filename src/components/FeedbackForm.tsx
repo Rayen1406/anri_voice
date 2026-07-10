@@ -16,6 +16,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 import { makeFeedbackSchema, type FeedbackFormValues } from "@/lib/schema";
 import { submitFeedback } from "@/services/feedback.service";
+import { notifyError } from "@/lib/errors";
 import { isSupabaseConfigured } from "@/lib/env";
 import { MESSAGE_MAX, MESSAGE_MIN, NICKNAME_MAX } from "@/utils/constants";
 import type { Category } from "@/types/feedback";
@@ -79,9 +80,7 @@ export function FeedbackForm({ onSuccess }: { onSuccess: () => void }) {
       await submitFeedback(values);
       onSuccess();
     } catch (err) {
-      toast.error(t("feedback.toastErrorTitle"), {
-        description: err instanceof Error ? err.message : t("feedback.toastErrorDesc"),
-      });
+      notifyError(err, t, t("feedback.toastErrorTitle"));
       setSubmitting(false);
     }
   };

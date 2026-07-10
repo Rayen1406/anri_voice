@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { isAcceptedType, uploadMedia } from "@/services/media.service";
+import { notifyError } from "@/lib/errors";
 import { MEDIA_MAX_MB } from "@/utils/constants";
 import type { SessionId } from "@/types/media";
 
@@ -49,12 +50,14 @@ export function MediaUploader({ sessionId, onUploaded }: MediaUploaderProps) {
       setBusy(false);
 
       const ok = results.filter((r) => r.status === "fulfilled").length;
-      const failed = results.length - ok;
+      const rejected = results.find(
+        (r): r is PromiseRejectedResult => r.status === "rejected",
+      );
       if (ok > 0) {
         toast.success(t("gallery.uploadedToast", { count: ok }));
         onUploaded();
       }
-      if (failed > 0) toast.error(t("gallery.errorToast"));
+      if (rejected) notifyError(rejected.reason, t, t("gallery.errorToast"));
     },
     [sessionId, onUploaded, t],
   );
