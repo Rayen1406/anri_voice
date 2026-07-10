@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { format, parseISO } from "date-fns";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
@@ -30,6 +31,33 @@ function Stars({ rating }: { rating: number }) {
         />
       ))}
     </span>
+  );
+}
+
+/** Message cell that expands to show the full comment on demand. */
+function MessageCell({ text }: { text: string }) {
+  const { t } = useTranslation();
+  const [expanded, setExpanded] = useState(false);
+  const isLong = text.length > 120 || text.split("\n").length > 2;
+
+  return (
+    <div className="max-w-md">
+      <p
+        dir="auto"
+        className={cn("whitespace-pre-wrap text-sm", !expanded && "line-clamp-2")}
+      >
+        {text}
+      </p>
+      {isLong && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          className="mt-1 text-xs font-medium text-primary hover:underline"
+        >
+          {expanded ? t("common.showLess") : t("common.showMore")}
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -87,11 +115,11 @@ export function FeedbackTable({ rows }: { rows: Feedback[] }) {
                   </Badge>
                 )}
               </TableCell>
-              <TableCell className="max-w-md">
-                <p className="line-clamp-2 text-sm">{row.message}</p>
+              <TableCell className="align-top">
+                <MessageCell text={row.message} />
               </TableCell>
-              <TableCell className="text-sm text-muted-foreground">
-                {row.nickname || "—"}
+              <TableCell className="align-top text-sm text-muted-foreground">
+                <span dir="auto">{row.nickname || "—"}</span>
               </TableCell>
             </motion.tr>
           ))}

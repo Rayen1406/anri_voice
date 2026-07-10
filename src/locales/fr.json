@@ -14,7 +14,9 @@
     "optional": "facultatif",
     "tryAgain": "Réessayer",
     "clearFilters": "Effacer les filtres",
-    "backHome": "Retour à l'accueil"
+    "backHome": "Retour à l'accueil",
+    "showMore": "Voir plus",
+    "showLess": "Voir moins"
   },
   "hero": {
     "badge": "100 % anonyme · Aucune inscription requise",

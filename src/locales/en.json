@@ -14,7 +14,9 @@
     "optional": "optional",
     "tryAgain": "Try again",
     "clearFilters": "Clear filters",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "showMore": "Show more",
+    "showLess": "Show less"
   },
   "hero": {
     "badge": "100% anonymous · No sign-up required",
