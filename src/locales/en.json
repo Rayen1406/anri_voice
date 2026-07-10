@@ -6,7 +6,9 @@
     "admin": "Admin",
     "cta": "Give feedback"
   },
-  "language": { "label": "Language" },
+  "language": {
+    "label": "Language"
+  },
   "common": {
     "optional": "optional",
     "tryAgain": "Try again",
@@ -27,9 +29,18 @@
       "title": "Speak freely, safely",
       "subtitle": "Anonymity is what makes honest feedback possible. Here's how we protect yours.",
       "reasons": [
-        { "title": "No identity, ever", "body": "We never collect your name, email or IP address. There is nothing linking a submission back to you." },
-        { "title": "Secured by design", "body": "Feedback is protected with row-level security. Only administrators can read what's submitted." },
-        { "title": "Honesty first", "body": "Anonymity removes the fear of judgment, so you can share candid, constructive feedback." }
+        {
+          "title": "No identity, ever",
+          "body": "We never collect your name, email or IP address. There is nothing linking a submission back to you."
+        },
+        {
+          "title": "Secured by design",
+          "body": "Feedback is protected with row-level security. Only administrators can read what's submitted."
+        },
+        {
+          "title": "Honesty first",
+          "body": "Anonymity removes the fear of judgment, so you can share candid, constructive feedback."
+        }
       ]
     },
     "how": {
@@ -37,9 +48,18 @@
       "title": "Three simple steps",
       "subtitle": "From opinion to impact in under a minute.",
       "steps": [
-        { "title": "Rate & write", "body": "Give a star rating, pick a category and share your thoughts in a few words." },
-        { "title": "Submit anonymously", "body": "No account, no sign-up. Add an optional nickname if you'd like — that's it." },
-        { "title": "We act on it", "body": "Administrators review trends and turn your feedback into real improvements." }
+        {
+          "title": "Rate & write",
+          "body": "Give a star rating, pick a category and share your thoughts in a few words."
+        },
+        {
+          "title": "Submit anonymously",
+          "body": "No account, no sign-up. Add an optional nickname if you'd like — that's it."
+        },
+        {
+          "title": "We act on it",
+          "body": "Administrators review trends and turn your feedback into real improvements."
+        }
       ]
     },
     "faq": {
@@ -47,10 +67,22 @@
       "title": "Questions, answered",
       "subtitle": "Everything you might want to know before sharing.",
       "items": [
-        { "q": "Is my feedback really anonymous?", "a": "Yes. We never collect your name, email, IP address or any identifying data. The optional nickname is the only thing tied to a submission, and it is entirely up to you." },
-        { "q": "Who can read my feedback?", "a": "Only ANRI administrators can view submissions, through a protected dashboard. The database enforces this with row-level security." },
-        { "q": "Can I submit more than once?", "a": "Absolutely. Share feedback as often as you like — every submission helps us improve." },
-        { "q": "What happens to my feedback?", "a": "Administrators review trends across ratings and categories to prioritise improvements to training, events, communication and more." }
+        {
+          "q": "Is my feedback really anonymous?",
+          "a": "Yes. We never collect your name, email, IP address or any identifying data. The optional nickname is the only thing tied to a submission, and it is entirely up to you."
+        },
+        {
+          "q": "Who can read my feedback?",
+          "a": "Only ANRI administrators can view submissions, through a protected dashboard. The database enforces this with row-level security."
+        },
+        {
+          "q": "Can I submit more than once?",
+          "a": "Absolutely. Share feedback as often as you like — every submission helps us improve."
+        },
+        {
+          "q": "What happens to my feedback?",
+          "a": "Administrators review trends across ratings and categories to prioritise improvements to training, events, communication and more."
+        }
       ]
     },
     "cta": {
@@ -64,7 +96,13 @@
     "subtitle": "Your anonymous feedback helps us improve.",
     "ratingLabel": "Overall satisfaction",
     "ratingHint": "Tap to rate",
-    "ratingLabels": ["Very poor", "Poor", "Okay", "Good", "Excellent"],
+    "ratingLabels": [
+      "Very poor",
+      "Poor",
+      "Okay",
+      "Good",
+      "Excellent"
+    ],
     "categoryLabel": "Category",
     "categoryPlaceholder": "Choose a category",
     "messageLabel": "Your feedback",
@@ -136,15 +174,16 @@
     "emptyDesc": "Be the first to add photos or videos from this session.",
     "count": "{{count}} item(s)",
     "loading": "Loading media…",
-    "selectPrompt": "Select a session above to view and add media."
+    "selectPrompt": "Select a session above to view and add media.",
+    "open": "Open",
+    "download": "Download",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "like": "Like"
   },
   "sessions": {
-    "orientation": "Orientation day",
-    "training": "Training sessions",
-    "workshops": "Workshops",
-    "hackathon": "Hackathon",
-    "networking": "Networking night",
-    "closing": "Closing ceremony"
+    "label": "Session {{number}}"
   },
   "admin": {
     "badge": "Admin",

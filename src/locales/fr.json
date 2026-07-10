@@ -6,7 +6,9 @@
     "admin": "Admin",
     "cta": "Donner un avis"
   },
-  "language": { "label": "Langue" },
+  "language": {
+    "label": "Langue"
+  },
   "common": {
     "optional": "facultatif",
     "tryAgain": "Réessayer",
@@ -27,9 +29,18 @@
       "title": "Exprimez-vous librement, en toute sécurité",
       "subtitle": "L'anonymat rend possible un retour honnête. Voici comment nous protégeons le vôtre.",
       "reasons": [
-        { "title": "Aucune identité, jamais", "body": "Nous ne collectons ni votre nom, ni votre e-mail, ni votre adresse IP. Rien ne relie une soumission à vous." },
-        { "title": "Sécurisé par conception", "body": "Les avis sont protégés par une sécurité au niveau des lignes. Seuls les administrateurs peuvent les lire." },
-        { "title": "L'honnêteté avant tout", "body": "L'anonymat supprime la peur du jugement, pour partager un retour franc et constructif." }
+        {
+          "title": "Aucune identité, jamais",
+          "body": "Nous ne collectons ni votre nom, ni votre e-mail, ni votre adresse IP. Rien ne relie une soumission à vous."
+        },
+        {
+          "title": "Sécurisé par conception",
+          "body": "Les avis sont protégés par une sécurité au niveau des lignes. Seuls les administrateurs peuvent les lire."
+        },
+        {
+          "title": "L'honnêteté avant tout",
+          "body": "L'anonymat supprime la peur du jugement, pour partager un retour franc et constructif."
+        }
       ]
     },
     "how": {
@@ -37,9 +48,18 @@
       "title": "Trois étapes simples",
       "subtitle": "De l'opinion à l'impact en moins d'une minute.",
       "steps": [
-        { "title": "Notez et écrivez", "body": "Attribuez une note, choisissez une catégorie et partagez votre avis en quelques mots." },
-        { "title": "Envoyez anonymement", "body": "Pas de compte, pas d'inscription. Ajoutez un pseudo facultatif si vous voulez — c'est tout." },
-        { "title": "Nous agissons", "body": "Les administrateurs analysent les tendances et transforment vos avis en améliorations concrètes." }
+        {
+          "title": "Notez et écrivez",
+          "body": "Attribuez une note, choisissez une catégorie et partagez votre avis en quelques mots."
+        },
+        {
+          "title": "Envoyez anonymement",
+          "body": "Pas de compte, pas d'inscription. Ajoutez un pseudo facultatif si vous voulez — c'est tout."
+        },
+        {
+          "title": "Nous agissons",
+          "body": "Les administrateurs analysent les tendances et transforment vos avis en améliorations concrètes."
+        }
       ]
     },
     "faq": {
@@ -47,10 +67,22 @@
       "title": "Vos questions, nos réponses",
       "subtitle": "Tout ce que vous devez savoir avant de partager.",
       "items": [
-        { "q": "Mon avis est-il vraiment anonyme ?", "a": "Oui. Nous ne collectons ni votre nom, ni votre e-mail, ni votre adresse IP, ni aucune donnée identifiante. Le pseudo facultatif est la seule chose liée à une soumission, et c'est votre choix." },
-        { "q": "Qui peut lire mon avis ?", "a": "Seuls les administrateurs d'ANRI peuvent consulter les soumissions, via un tableau de bord protégé. La base de données l'impose par une sécurité au niveau des lignes." },
-        { "q": "Puis-je envoyer plusieurs fois ?", "a": "Absolument. Partagez votre avis autant que vous voulez — chaque soumission nous aide à progresser." },
-        { "q": "Que devient mon avis ?", "a": "Les administrateurs analysent les tendances des notes et des catégories pour prioriser les améliorations : formations, événements, communication, et plus encore." }
+        {
+          "q": "Mon avis est-il vraiment anonyme ?",
+          "a": "Oui. Nous ne collectons ni votre nom, ni votre e-mail, ni votre adresse IP, ni aucune donnée identifiante. Le pseudo facultatif est la seule chose liée à une soumission, et c'est votre choix."
+        },
+        {
+          "q": "Qui peut lire mon avis ?",
+          "a": "Seuls les administrateurs d'ANRI peuvent consulter les soumissions, via un tableau de bord protégé. La base de données l'impose par une sécurité au niveau des lignes."
+        },
+        {
+          "q": "Puis-je envoyer plusieurs fois ?",
+          "a": "Absolument. Partagez votre avis autant que vous voulez — chaque soumission nous aide à progresser."
+        },
+        {
+          "q": "Que devient mon avis ?",
+          "a": "Les administrateurs analysent les tendances des notes et des catégories pour prioriser les améliorations : formations, événements, communication, et plus encore."
+        }
       ]
     },
     "cta": {
@@ -64,7 +96,13 @@
     "subtitle": "Votre avis anonyme nous aide à nous améliorer.",
     "ratingLabel": "Satisfaction globale",
     "ratingHint": "Touchez pour noter",
-    "ratingLabels": ["Très mauvais", "Mauvais", "Correct", "Bien", "Excellent"],
+    "ratingLabels": [
+      "Très mauvais",
+      "Mauvais",
+      "Correct",
+      "Bien",
+      "Excellent"
+    ],
     "categoryLabel": "Catégorie",
     "categoryPlaceholder": "Choisissez une catégorie",
     "messageLabel": "Votre avis",
@@ -136,15 +174,16 @@
     "emptyDesc": "Soyez le premier à ajouter des photos ou vidéos de cette session.",
     "count": "{{count}} élément(s)",
     "loading": "Chargement des médias…",
-    "selectPrompt": "Sélectionnez une session ci-dessus pour voir et ajouter des médias."
+    "selectPrompt": "Sélectionnez une session ci-dessus pour voir et ajouter des médias.",
+    "open": "Ouvrir",
+    "download": "Télécharger",
+    "close": "Fermer",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "like": "J'aime"
   },
   "sessions": {
-    "orientation": "Journée d'accueil",
-    "training": "Sessions de formation",
-    "workshops": "Ateliers",
-    "hackathon": "Hackathon",
-    "networking": "Soirée réseautage",
-    "closing": "Cérémonie de clôture"
+    "label": "Session {{number}}"
   },
   "admin": {
     "badge": "Admin",

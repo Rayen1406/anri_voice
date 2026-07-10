@@ -1,34 +1,33 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import {
-  Code2,
-  Compass,
-  GraduationCap,
-  Images,
-  PartyPopper,
-  Play,
-  Users,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
+import { Images, Play } from "lucide-react";
 import { MediaUploader } from "@/components/MediaUploader";
+import { MediaLightbox } from "@/components/MediaLightbox";
+import { LikeButton } from "@/components/LikeButton";
 import { EmptyState } from "@/components/EmptyState";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
 import { Card, CardContent } from "@/components/ui/card";
 import { useSessionMedia } from "@/hooks/useSessionMedia";
+import { useLikes } from "@/hooks/useLikes";
 import { isSupabaseConfigured } from "@/lib/env";
-import { SESSIONS, type SessionId } from "@/utils/constants";
+import { SESSIONS, type Session, type SessionId } from "@/utils/constants";
 import { cn } from "@/lib/utils";
 
-const ICONS: Record<string, LucideIcon> = {
-  Compass,
-  GraduationCap,
-  Wrench,
-  Code2,
-  Users,
-  PartyPopper,
-};
+/** Locale-aware "6 Jul – 11 Jul" style range. */
+function useDateRange() {
+  const { i18n } = useTranslation();
+  const fmt = useMemo(
+    () =>
+      new Intl.DateTimeFormat(i18n.resolvedLanguage ?? i18n.language, {
+        day: "numeric",
+        month: "short",
+      }),
+    [i18n.resolvedLanguage, i18n.language],
+  );
+  return (session: Session) =>
+    `${fmt.format(new Date(session.start))} – ${fmt.format(new Date(session.end))}`;
+}
 
 function SessionGrid({
   active,
@@ -38,10 +37,10 @@ function SessionGrid({
   onSelect: (id: SessionId) => void;
 }) {
   const { t } = useTranslation();
+  const range = useDateRange();
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {SESSIONS.map((session) => {
-        const Icon = ICONS[session.icon] ?? Images;
         const selected = active === session.id;
         return (
           <button
@@ -58,15 +57,18 @@ function SessionGrid({
           >
             <span
               className={cn(
-                "flex h-10 w-10 items-center justify-center rounded-xl",
+                "flex h-10 w-10 items-center justify-center rounded-xl text-base font-bold",
                 selected
                   ? "bg-gradient-to-br from-indigo-500 to-purple-500 text-white"
                   : "bg-primary/10 text-primary",
               )}
             >
-              <Icon className="h-5 w-5" />
+              {session.number}
             </span>
-            <span className="text-sm font-medium">{t(`sessions.${session.id}`)}</span>
+            <span className="text-sm font-medium leading-tight">
+              {t("sessions.label", { number: session.number })}
+            </span>
+            <span className="text-xs text-muted-foreground">{range(session)}</span>
           </button>
         );
       })}
@@ -77,6 +79,8 @@ function SessionGrid({
 function MediaGrid({ sessionId }: { sessionId: SessionId }) {
   const { t } = useTranslation();
   const { items, loading, error, reload } = useSessionMedia(sessionId);
+  const { isLiked, toggle, countOf } = useLikes(items);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
     <div className="space-y-6">
@@ -105,42 +109,63 @@ function MediaGrid({ sessionId }: { sessionId: SessionId }) {
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {items.map((item, i) => (
-              <motion.a
+              <motion.div
                 key={item.path}
-                href={item.url}
-                target="_blank"
-                rel="noreferrer"
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.25, delay: Math.min(i * 0.03, 0.4) }}
                 className="group relative aspect-square overflow-hidden rounded-xl border bg-muted"
               >
-                {item.kind === "video" ? (
-                  <>
-                    <video
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(i)}
+                  className="h-full w-full"
+                  aria-label={t("gallery.open")}
+                >
+                  {item.kind === "video" ? (
+                    <>
+                      <video
+                        src={item.url}
+                        className="h-full w-full object-cover"
+                        muted
+                        playsInline
+                        preload="metadata"
+                      />
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors group-hover:bg-black/40">
+                        <Play className="h-8 w-8 text-white" fill="currentColor" />
+                      </span>
+                    </>
+                  ) : (
+                    <img
                       src={item.url}
-                      className="h-full w-full object-cover"
-                      muted
-                      playsInline
-                      preload="metadata"
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
-                    <span className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors group-hover:bg-black/40">
-                      <Play className="h-8 w-8 text-white" fill="currentColor" />
-                    </span>
-                  </>
-                ) : (
-                  <img
-                    src={item.url}
-                    alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  )}
+                </button>
+                <div className="absolute bottom-2 start-2 z-10">
+                  <LikeButton
+                    liked={isLiked(item.path)}
+                    count={countOf(item.path)}
+                    onToggle={() => toggle(item.path)}
                   />
-                )}
-              </motion.a>
+                </div>
+              </motion.div>
             ))}
           </div>
         )}
       </div>
+
+      <MediaLightbox
+        items={items}
+        index={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+        isLiked={isLiked}
+        countOf={countOf}
+        onToggleLike={toggle}
+      />
     </div>
   );
 }

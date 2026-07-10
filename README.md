@@ -140,15 +140,20 @@ the dashboard shows empty states. Add credentials to enable real submissions.
 
 5. Enable the session gallery. In **SQL Editor**, run
    `supabase/migrations/0003_session_media_storage.sql`. This creates a public
-   `session-media` storage bucket (50 MB per file, images + video only) and its
+   `session-media` storage bucket (500 MB per file, images + video only) and its
    policies:
    - **INSERT** — anyone can upload.
    - **SELECT** — public read (everyone can view the gallery).
    - **UPDATE/DELETE** — denied for the public; manage files from the Supabase
      Storage dashboard if needed.
 
-That's it — submissions land in the dashboard, and session photos/videos land in
-the gallery.
+6. Enable gallery likes. In the **SQL Editor**, run
+   `supabase/migrations/0004_media_likes.sql`. This adds a `media_likes` table
+   (public read) and a `toggle_media_like` function so anyone can like a photo or
+   video (Instagram-style hearts). Each browser remembers what it liked locally.
+
+That's it — submissions land in the dashboard, and session photos/videos (with
+likes and in-app download) land in the gallery.
 
 ### Languages
 

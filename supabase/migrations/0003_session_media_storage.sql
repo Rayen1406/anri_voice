@@ -5,13 +5,15 @@
 --   • Everyone can VIEW (public read).
 -- ============================================================
 
--- Create a public storage bucket with a 50 MB per-file limit.
+-- Create a public storage bucket with a 500 MB per-file limit.
+-- NOTE: also raise the project-wide limit in Supabase → Storage → Settings
+-- ("Upload file size limit"), which caps every bucket regardless of this value.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
   'session-media',
   'session-media',
   true,
-  52428800, -- 50 MB
+  524288000, -- 500 MB
   array[
     'image/jpeg','image/png','image/gif','image/webp','image/avif','image/heic','image/bmp',
     'video/mp4','video/webm','video/quicktime','video/ogg','video/x-msvideo','video/x-matroska'

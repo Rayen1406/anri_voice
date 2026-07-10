@@ -29,18 +29,23 @@ export const FAQ_ITEMS = [
 /** Storage bucket that holds session photos/videos (see migration 0003). */
 export const MEDIA_BUCKET = "session-media";
 
-/** Max upload size per file, in megabytes. */
-export const MEDIA_MAX_MB = 50;
+/** Max upload size per file, in megabytes. Keep this in sync with the bucket's
+ *  file_size_limit in migration 0003 and your Supabase global upload limit. */
+export const MEDIA_MAX_MB = 500;
 
-/** Fixed list of sessions people can upload to. Labels come from i18n
- *  (`sessions.<id>`); edit this array to change the available sessions. */
+/** Fixed list of sessions people can upload media to. Each session runs six
+ *  days; the label is "Session N" (i18n key `sessions.label`) and the date
+ *  range is shown beneath it. Edit this array to change the schedule. */
 export const SESSIONS = [
-  { id: "orientation", icon: "Compass" },
-  { id: "training", icon: "GraduationCap" },
-  { id: "workshops", icon: "Wrench" },
-  { id: "hackathon", icon: "Code2" },
-  { id: "networking", icon: "Users" },
-  { id: "closing", icon: "PartyPopper" },
+  { id: "session-1", number: 1, start: "2026-07-06", end: "2026-07-11" },
+  { id: "session-2", number: 2, start: "2026-07-12", end: "2026-07-17" },
+  { id: "session-3", number: 3, start: "2026-07-18", end: "2026-07-23" },
+  { id: "session-4", number: 4, start: "2026-07-24", end: "2026-07-29" },
+  { id: "session-5", number: 5, start: "2026-07-30", end: "2026-08-04" },
+  { id: "session-6", number: 6, start: "2026-08-05", end: "2026-08-10" },
+  { id: "session-7", number: 7, start: "2026-08-11", end: "2026-08-16" },
+  { id: "session-8", number: 8, start: "2026-08-17", end: "2026-08-22" },
 ] as const;
 
 export type SessionId = (typeof SESSIONS)[number]["id"];
+export type Session = (typeof SESSIONS)[number];

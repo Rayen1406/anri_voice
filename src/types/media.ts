@@ -7,8 +7,10 @@ export interface MediaItem {
   name: string;
   /** Full storage path: `${sessionId}/${name}`. */
   path: string;
-  /** Public URL for display/download. */
+  /** Public URL for inline display. */
   url: string;
+  /** Public URL that forces a file download (Content-Disposition). */
+  downloadUrl: string;
   kind: MediaKind;
   createdAt: string | null;
 }

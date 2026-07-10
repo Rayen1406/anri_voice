@@ -49,6 +49,7 @@ export async function listMedia(sessionId: SessionId): Promise<MediaItem[]> {
   });
   if (error) throw new Error(error.message);
 
+  const bucket = client.storage.from(MEDIA_BUCKET);
   return (data ?? [])
     .filter((obj) => obj.name && obj.id !== null)
     .map((obj) => {
@@ -56,7 +57,8 @@ export async function listMedia(sessionId: SessionId): Promise<MediaItem[]> {
       return {
         name: obj.name,
         path,
-        url: client.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl,
+        url: bucket.getPublicUrl(path).data.publicUrl,
+        downloadUrl: bucket.getPublicUrl(path, { download: true }).data.publicUrl,
         kind: kindOf(obj.name),
         createdAt: obj.created_at ?? null,
       } satisfies MediaItem;

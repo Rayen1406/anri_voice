@@ -32,6 +32,8 @@ Follow these in order. Steps 1–6 get it running locally; 7–8 put it online.
 ## 5. Enable the session gallery storage
 - [ ] In the **SQL Editor**, paste the contents of `supabase/migrations/0003_session_media_storage.sql` and click **Run**.
 - [ ] (This creates the public `session-media` bucket so photos/videos can be uploaded and viewed.)
+- [ ] In **Storage → Settings**, raise the **"Upload file size limit"** to at least **500 MB** (the free tier defaults to 50 MB, which caps every bucket).
+- [ ] Run `supabase/migrations/0004_media_likes.sql` to enable Instagram-style likes on gallery media.
 
 ## 6. Create your admin login
 - [ ] In Supabase: **Authentication → Users → Add user**. Enter an email + password and check "Auto Confirm User".

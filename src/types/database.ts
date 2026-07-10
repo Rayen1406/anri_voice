@@ -24,9 +24,28 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["feedback"]["Insert"]>;
         Relationships: [];
       };
+      media_likes: {
+        Row: {
+          path: string;
+          likes: number;
+          updated_at: string;
+        };
+        Insert: {
+          path: string;
+          likes?: number;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["media_likes"]["Insert"]>;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      toggle_media_like: {
+        Args: { p_path: string; p_liked: boolean };
+        Returns: number;
+      };
+    };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };
