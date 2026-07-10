@@ -1,0 +1,186 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { motion } from "framer-motion";
+import {
+  Code2,
+  Compass,
+  GraduationCap,
+  Images,
+  PartyPopper,
+  Play,
+  Users,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+import { MediaUploader } from "@/components/MediaUploader";
+import { EmptyState } from "@/components/EmptyState";
+import { LoadingSpinner } from "@/components/LoadingSpinner";
+import { Card, CardContent } from "@/components/ui/card";
+import { useSessionMedia } from "@/hooks/useSessionMedia";
+import { isSupabaseConfigured } from "@/lib/env";
+import { SESSIONS, type SessionId } from "@/utils/constants";
+import { cn } from "@/lib/utils";
+
+const ICONS: Record<string, LucideIcon> = {
+  Compass,
+  GraduationCap,
+  Wrench,
+  Code2,
+  Users,
+  PartyPopper,
+};
+
+function SessionGrid({
+  active,
+  onSelect,
+}: {
+  active: SessionId | null;
+  onSelect: (id: SessionId) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {SESSIONS.map((session) => {
+        const Icon = ICONS[session.icon] ?? Images;
+        const selected = active === session.id;
+        return (
+          <button
+            key={session.id}
+            type="button"
+            onClick={() => onSelect(session.id)}
+            aria-pressed={selected}
+            className={cn(
+              "flex flex-col items-center gap-2 rounded-xl border-2 p-4 text-center transition-all",
+              selected
+                ? "border-primary bg-primary/5 shadow-sm"
+                : "border-input hover:border-primary/40 hover:bg-accent",
+            )}
+          >
+            <span
+              className={cn(
+                "flex h-10 w-10 items-center justify-center rounded-xl",
+                selected
+                  ? "bg-gradient-to-br from-indigo-500 to-purple-500 text-white"
+                  : "bg-primary/10 text-primary",
+              )}
+            >
+              <Icon className="h-5 w-5" />
+            </span>
+            <span className="text-sm font-medium">{t(`sessions.${session.id}`)}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function MediaGrid({ sessionId }: { sessionId: SessionId }) {
+  const { t } = useTranslation();
+  const { items, loading, error, reload } = useSessionMedia(sessionId);
+
+  return (
+    <div className="space-y-6">
+      <MediaUploader sessionId={sessionId} onUploaded={reload} />
+
+      <div>
+        <div className="mb-3 flex items-center justify-between">
+          <h3 className="font-semibold">{t("gallery.galleryTitle")}</h3>
+          {!loading && items.length > 0 && (
+            <span className="text-sm text-muted-foreground">
+              {t("gallery.count", { count: items.length })}
+            </span>
+          )}
+        </div>
+
+        {loading ? (
+          <LoadingSpinner label={t("gallery.loading")} className="mx-auto my-10" />
+        ) : error ? (
+          <EmptyState title={error} />
+        ) : items.length === 0 ? (
+          <EmptyState
+            icon={Images}
+            title={t("gallery.empty")}
+            description={t("gallery.emptyDesc")}
+          />
+        ) : (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {items.map((item, i) => (
+              <motion.a
+                key={item.path}
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.25, delay: Math.min(i * 0.03, 0.4) }}
+                className="group relative aspect-square overflow-hidden rounded-xl border bg-muted"
+              >
+                {item.kind === "video" ? (
+                  <>
+                    <video
+                      src={item.url}
+                      className="h-full w-full object-cover"
+                      muted
+                      playsInline
+                      preload="metadata"
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors group-hover:bg-black/40">
+                      <Play className="h-8 w-8 text-white" fill="currentColor" />
+                    </span>
+                  </>
+                ) : (
+                  <img
+                    src={item.url}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                )}
+              </motion.a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function Gallery() {
+  const { t } = useTranslation();
+  const [active, setActive] = useState<SessionId | null>(null);
+
+  return (
+    <div className="relative overflow-hidden">
+      <div className="absolute left-1/2 top-0 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-500/20 blur-3xl" />
+      <div className="container max-w-4xl py-14 md:py-20">
+        <div className="mb-8 text-center">
+          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+            {t("gallery.title")}
+          </h1>
+          <p className="mx-auto mt-2 max-w-lg text-muted-foreground">
+            {t("gallery.subtitle")}
+          </p>
+        </div>
+
+        <Card className="shadow-xl shadow-primary/5">
+          <CardContent className="space-y-6 p-6 md:p-8">
+            <div>
+              <h2 className="mb-3 font-semibold">{t("gallery.chooseSession")}</h2>
+              <SessionGrid active={active} onSelect={setActive} />
+            </div>
+
+            {!isSupabaseConfigured ? (
+              <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-center text-sm text-amber-700 dark:text-amber-300">
+                {t("gallery.notConfigured")}
+              </p>
+            ) : active ? (
+              <MediaGrid sessionId={active} />
+            ) : (
+              <EmptyState icon={Images} title={t("gallery.selectPrompt")} />
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,221 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "feedback": "Donner un avis",
+    "gallery": "Galerie des sessions",
+    "admin": "Admin",
+    "cta": "Donner un avis"
+  },
+  "language": { "label": "Langue" },
+  "common": {
+    "optional": "facultatif",
+    "tryAgain": "Réessayer",
+    "clearFilters": "Effacer les filtres",
+    "backHome": "Retour à l'accueil"
+  },
+  "hero": {
+    "badge": "100 % anonyme · Aucune inscription requise",
+    "titlePre": "Votre voix",
+    "titleHighlight": "compte.",
+    "subtitle": "Partagez votre opinion honnête, en toute anonymat.",
+    "giveFeedback": "Donner un avis",
+    "learnMore": "En savoir plus"
+  },
+  "home": {
+    "why": {
+      "eyebrow": "Pourquoi anonyme ?",
+      "title": "Exprimez-vous librement, en toute sécurité",
+      "subtitle": "L'anonymat rend possible un retour honnête. Voici comment nous protégeons le vôtre.",
+      "reasons": [
+        { "title": "Aucune identité, jamais", "body": "Nous ne collectons ni votre nom, ni votre e-mail, ni votre adresse IP. Rien ne relie une soumission à vous." },
+        { "title": "Sécurisé par conception", "body": "Les avis sont protégés par une sécurité au niveau des lignes. Seuls les administrateurs peuvent les lire." },
+        { "title": "L'honnêteté avant tout", "body": "L'anonymat supprime la peur du jugement, pour partager un retour franc et constructif." }
+      ]
+    },
+    "how": {
+      "eyebrow": "Comment ça marche",
+      "title": "Trois étapes simples",
+      "subtitle": "De l'opinion à l'impact en moins d'une minute.",
+      "steps": [
+        { "title": "Notez et écrivez", "body": "Attribuez une note, choisissez une catégorie et partagez votre avis en quelques mots." },
+        { "title": "Envoyez anonymement", "body": "Pas de compte, pas d'inscription. Ajoutez un pseudo facultatif si vous voulez — c'est tout." },
+        { "title": "Nous agissons", "body": "Les administrateurs analysent les tendances et transforment vos avis en améliorations concrètes." }
+      ]
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Vos questions, nos réponses",
+      "subtitle": "Tout ce que vous devez savoir avant de partager.",
+      "items": [
+        { "q": "Mon avis est-il vraiment anonyme ?", "a": "Oui. Nous ne collectons ni votre nom, ni votre e-mail, ni votre adresse IP, ni aucune donnée identifiante. Le pseudo facultatif est la seule chose liée à une soumission, et c'est votre choix." },
+        { "q": "Qui peut lire mon avis ?", "a": "Seuls les administrateurs d'ANRI peuvent consulter les soumissions, via un tableau de bord protégé. La base de données l'impose par une sécurité au niveau des lignes." },
+        { "q": "Puis-je envoyer plusieurs fois ?", "a": "Absolument. Partagez votre avis autant que vous voulez — chaque soumission nous aide à progresser." },
+        { "q": "Que devient mon avis ?", "a": "Les administrateurs analysent les tendances des notes et des catégories pour prioriser les améliorations : formations, événements, communication, et plus encore." }
+      ]
+    },
+    "cta": {
+      "title": "Prêt à partager votre avis ?",
+      "subtitle": "Cela prend moins d'une minute, et c'est totalement anonyme.",
+      "button": "Donner un avis"
+    }
+  },
+  "feedback": {
+    "title": "Partagez votre avis",
+    "subtitle": "Votre avis anonyme nous aide à nous améliorer.",
+    "ratingLabel": "Satisfaction globale",
+    "ratingHint": "Touchez pour noter",
+    "ratingLabels": ["Très mauvais", "Mauvais", "Correct", "Bien", "Excellent"],
+    "categoryLabel": "Catégorie",
+    "categoryPlaceholder": "Choisissez une catégorie",
+    "messageLabel": "Votre avis",
+    "messagePlaceholder": "Partagez votre opinion honnête. Qu'est-ce qui a bien marché ? Qu'est-ce qui pourrait être amélioré ?",
+    "moreToGo": "encore {{count}} caractère(s)",
+    "recommendLabel": "Recommanderiez-vous ANRI ?",
+    "yes": "Oui",
+    "no": "Non",
+    "nicknameLabel": "Pseudo anonyme",
+    "nicknamePlaceholder": "Tigre Anonyme",
+    "confirm": "Je confirme que cet avis est respectueux et constructif.",
+    "submit": "Envoyer l'avis",
+    "submitting": "Envoi…",
+    "notConfigured": "Connectez Supabase (voir le README) pour commencer à collecter de vrais avis.",
+    "toastNotConfiguredTitle": "Supabase n'est pas encore configuré.",
+    "toastNotConfiguredDesc": "Ajoutez vos identifiants dans .env pour activer l'envoi.",
+    "toastErrorTitle": "Impossible d'envoyer votre avis",
+    "toastErrorDesc": "Veuillez réessayer.",
+    "validation": {
+      "rating": "Veuillez attribuer une note",
+      "category": "Veuillez choisir une catégorie",
+      "messageMin": "Veuillez écrire au moins {{min}} caractères",
+      "messageMax": "Veuillez rester sous {{max}} caractères",
+      "recommend": "Veuillez choisir une option",
+      "nicknameMax": "{{max}} caractères maximum",
+      "confirm": "Veuillez confirmer que votre avis est respectueux"
+    }
+  },
+  "categories": {
+    "Training": "Formation",
+    "Workshops": "Ateliers",
+    "Events": "Événements",
+    "Organization": "Organisation",
+    "Communication": "Communication",
+    "Mentors": "Mentors",
+    "Facilities": "Installations",
+    "Suggestions": "Suggestions",
+    "Other": "Autre"
+  },
+  "thankYou": {
+    "title": "Merci d'aider ANRI à s'améliorer.",
+    "subtitle": "Votre avis a été envoyé anonymement. Chaque voix nous aide à bâtir une meilleure communauté.",
+    "submitAnother": "Envoyer un autre avis",
+    "backHome": "Retour à l'accueil"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "subtitle": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "button": "Retour à l'accueil"
+  },
+  "gallery": {
+    "navTitle": "Galerie des sessions",
+    "title": "Souvenirs des sessions",
+    "subtitle": "Choisissez une session et déposez vos photos et vidéos — tout le monde peut en profiter ici.",
+    "chooseSession": "Choisissez une session",
+    "uploadTitle": "Ajouter des photos et vidéos",
+    "dropHere": "Glissez-déposez vos fichiers ici",
+    "or": "ou",
+    "browse": "Parcourir les fichiers",
+    "hint": "Images et vidéos jusqu'à {{size}} Mo chacune",
+    "uploading": "Envoi…",
+    "uploadedToast": "{{count}} fichier(s) envoyé(s)",
+    "errorToast": "Certains fichiers n'ont pas pu être envoyés",
+    "fileTooLarge": "{{name}} est trop volumineux (max {{size}} Mo)",
+    "invalidType": "{{name}} n'est pas une image ni une vidéo",
+    "notConfigured": "Connectez Supabase Storage (voir le README) pour activer l'envoi.",
+    "galleryTitle": "Dans cette session",
+    "empty": "Aucun média pour l'instant",
+    "emptyDesc": "Soyez le premier à ajouter des photos ou vidéos de cette session.",
+    "count": "{{count}} élément(s)",
+    "loading": "Chargement des médias…",
+    "selectPrompt": "Sélectionnez une session ci-dessus pour voir et ajouter des médias."
+  },
+  "sessions": {
+    "orientation": "Journée d'accueil",
+    "training": "Sessions de formation",
+    "workshops": "Ateliers",
+    "hackathon": "Hackathon",
+    "networking": "Soirée réseautage",
+    "closing": "Cérémonie de clôture"
+  },
+  "admin": {
+    "badge": "Admin",
+    "viewSite": "Voir le site",
+    "signOut": "Déconnexion",
+    "login": {
+      "title": "Connexion admin",
+      "subtitle": "Accédez au tableau de bord ANRI Voice",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "signIn": "Se connecter",
+      "notConfigured": "Supabase n'est pas configuré. Ajoutez vos identifiants dans .env pour activer la connexion.",
+      "emailInvalid": "Saisissez un e-mail valide",
+      "passwordMin": "Le mot de passe doit comporter au moins 6 caractères",
+      "failed": "Échec de la connexion"
+    },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "subtitle": "Les avis anonymes de la communauté ANRI.",
+      "export": "Exporter en CSV",
+      "checkingAccess": "Vérification de l'accès…",
+      "loading": "Chargement du tableau de bord…",
+      "loadError": "Impossible de charger les avis",
+      "stats": {
+        "total": "Total des avis",
+        "average": "Note moyenne",
+        "averageHint": "sur 5,0",
+        "recommend": "Recommandent",
+        "thisMonth": "Ce mois-ci"
+      },
+      "charts": {
+        "ratings": "Répartition des notes",
+        "ratingsDesc": "Comment se répartit la satisfaction",
+        "category": "Avis par catégorie",
+        "categoryDesc": "D'où proviennent les avis",
+        "monthly": "Envois mensuels",
+        "monthlyDesc": "6 derniers mois"
+      },
+      "filters": {
+        "rating": "Note",
+        "allRatings": "Toutes les notes",
+        "star": "{{count}} étoile",
+        "stars": "{{count}} étoiles",
+        "category": "Catégorie",
+        "allCategories": "Toutes les catégories",
+        "recommend": "Recommande",
+        "all": "Tous",
+        "from": "Du",
+        "to": "Au"
+      },
+      "table": {
+        "title": "Avis récents",
+        "shown": "{{shown}} sur {{total}} affichés",
+        "search": "Rechercher dans les messages, pseudos, catégories…",
+        "date": "Date",
+        "rating": "Note",
+        "category": "Catégorie",
+        "recommend": "Recommande",
+        "message": "Message",
+        "nickname": "Pseudo",
+        "noMatch": "Aucun avis ne correspond à vos filtres",
+        "noMatchDesc": "Essayez d'effacer la recherche ou d'ajuster les filtres ci-dessus."
+      },
+      "empty": {
+        "title": "Aucun avis pour l'instant",
+        "desc": "Dès que les gens commenceront à soumettre, les graphiques et réponses apparaîtront ici."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Votre avis anonyme nous aide à nous améliorer.",
+    "rights": "© {{year}} ANRI Voice · Conçu pour la communauté ANRI · 100 % anonyme"
+  }
+}
